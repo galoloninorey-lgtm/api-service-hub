@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chat Assistant </title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-container">
+
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-top">
+            <div class="brand">
+                <h1>ChatBOT API Assistant</h1>
+            </div>
+            <div class="sidebar-controls">
+                <button id="new-chat" class="btn small">+ New Chat</button>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Conversations</h3>
+            <div id="chat-list" class="chat-list"></div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button id="export-all" class="btn small">Export All</button>
+            <button id="clear-all" class="btn small danger">Clear All</button>
+            <div class="explore">Explore CHATBOT</div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="main-header">
+            <div class="left">
+                <button id="menu-btn" class="icon-btn">☰</button>
+                <h2 id="chat-title">New Chat</h2>
+            </div>
+            <div class="right">
+                <button id="theme-toggle" class="icon-btn" title="Toggle theme">🌙</button>
+                <button id="export-chat" class="btn small">Export</button>
+                <button id="delete-chat" class="btn small danger">Delete</button>
+            </div>
+        </header>
+
+        <section id="chats-container" class="chat-area" aria-live="polite"></section>
+
+        <div id="typing-indicator" class="typing" aria-hidden="true" style="display:none">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+
+        <form id="prompt-form" class="input-area" autocomplete="off">
+            <button id="mic-btn" type="button" class="icon-btn" title="Voice input">🎤</button>
+            <input id="prompt-input" type="text" placeholder="Type your message..." />
+            <button id="send-btn" type="submit" class="btn">Send</button>
+        </form>
+
+    </main>
+</div>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

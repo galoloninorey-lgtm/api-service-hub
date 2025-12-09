@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency ConverterAPI</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0b172a, #123c69);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .converter-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px 35px;
+      border-radius: 16px;
+      width: 350px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .converter-box h1 {
+      font-weight: 600;
+      margin-bottom: 25px;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .converter-box input,
+    .converter-box select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: 0.25s ease;
+    }
+
+    .converter-box input:focus,
+    .converter-box select:focus {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.02);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #00c896;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 5px;
+      transition: 0.25s ease;
+    }
+
+    button:hover {
+      background: #00e6ae;
+      transform: scale(1.03);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      min-height: 24px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <div class="converter-box">
+    <h1>💱 Currency ConverterAPI</h1>
+
+    <input type="number" id="amount" placeholder="Enter amount" />
+
+    <select id="fromCurrency">
+      <option value="USD">USD — US Dollar</option>
+      <option value="EUR">EUR — Euro</option>
+      <option value="JPY">JPY — Yen</option>
+      <option value="PHP">PHP — Peso</option>
+    </select>
+
+    <select id="toCurrency">
+      <option value="USD">USD — US Dollar</option>
+      <option value="EUR">EUR — Euro</option>
+      <option value="JPY">JPY — Yen</option>
+      <option value="PHP">PHP — Peso</option>
+    </select>
+
+    <button onclick="convertCurrency()">Convert</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function convertCurrency() {
+      const amount = document.getElementById("amount").value;
+      const from = document.getElementById("fromCurrency").value;
+      const to = document.getElementById("toCurrency").value;
+
+      if (!amount) {
+        alert("Please enter an amount.");
+        return;
+      }
+
+      const apiKey = "ba7f9b5c74-b99e3fc3c3-t6ny0t";
+      const url = `https://api.exchangerate-api.com/v4/latest/${from}?apikey=${apiKey}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const rate = data.rates[to];
+        const result = (amount * rate).toFixed(2);
+
+        document.getElementById("result").innerText =
+          `${amount} ${from} = ${result} ${to}`;
+      } catch (error) {
+        document.getElementById("result").innerText =
+          "⚠ Error fetching exchange rate.";
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather API</title>
+  <link rel="stylesheet" href="weatherstack.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Weather API</h1>
+
+    <div class="input-group">
+      <input type="text" id="cityInput" placeholder="Enter city (e.g., Manila)">
+      <input type="date" id="dateInput">
+      <button id="checkBtn">Get Weather</button>
+    </div>
+
+    <div id="weatherResult" class="hidden">
+      <h2><span id="locName"></span> <span id="dateText"></span></h2>
+      <div class="weather-card">
+        <div id="icon" class="weather-icon"></div>
+        <div class="weather-info">
+          <p id="description"></p>
+          <p><strong>Temperature:</strong> <span id="temp"></span> °C</p>
+          <p><strong>Humidity:</strong> <span id="humidity"></span>%</p>
+          <p><strong>Wind Speed:</strong> <span id="windSpeed"></span> km/h</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="forecastResult" class="hidden">
+      <h2>3-Day Forecast</h2>
+      <div id="forecastCards" class="forecast-cards"></div>
+    </div>
+  </div>
+
+  <script src="weatherstack.js"></script>
+</body>
+</html>

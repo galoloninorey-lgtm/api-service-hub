@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PUBLIC HOLIDAYS API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f7;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        button {
+            display: block;
+            margin: 15px auto;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0056c7;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover td {
+            background: #f1f7ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>PUBLIC HOLIDAYS API</h1>
+    <p>Retrieve official public holidays for the Philippines.</p>
+
+    <button onclick="loadHolidays()">Load Holidays (PH - 2025)</button>
+
+    <table id="resultTable">
+        <tr><th>Name</th><th>Date</th></tr>
+    </table>
+</div>
+
+<script>
+function loadHolidays() {
+    fetch("https://date.nager.at/api/v3/PublicHolidays/2025/PH")
+        .then(res => res.json())
+        .then(data => {
+            let table = document.getElementById("resultTable");
+            table.innerHTML = "<tr><th>Name</th><th>Date</th></tr>";
+
+            data.forEach(item => {
+                table.innerHTML += `
+                    <tr>
+                        <td>${item.localName}</td>
+                        <td>${item.date}</td>
+                    </tr>
+                `;
+            });
+        })
+        .catch(() => alert("Error loading holidays."));
+}
+</script>
+
+</body>
+</html>
